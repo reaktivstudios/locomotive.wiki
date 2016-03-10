@@ -1,3 +1,5 @@
+## Actions
+
 * `_rkv_batch_{$batch_process_slug}`
     * PARAMETERS: 
         * `$step`: The current step that the batch is on. 
@@ -9,3 +11,7 @@
         * None.
     * INFO:
         * This is the action that gets run when you reset a batch process.
+
+## Filters
+
+We don't currently implement any filters.
