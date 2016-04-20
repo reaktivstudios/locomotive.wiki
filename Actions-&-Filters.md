@@ -33,4 +33,20 @@
 
 ## Filters
 
-We don't currently implement any filters.
+* `_rkv_batch_{$batch_process_slug}_per_page`
+    * PARAMETERS: 
+        * `int $per_page`: The number of results per page.
+    * INFO:
+        * Filter the per_page number used to calculate total number of steps. You would get use out of this if you had a custom `$wpdb` query that didn't paginate in one of the default ways supported by the plugin.
+
+* `_rkv_batch_{$batch_process_slug}_success_status`
+    * PARAMETERS: 
+        * `string $string_text`: Default: 'success'
+    * INFO:
+        * The key used to define the status of whether or not a result was processed successfully.
+
+* `_rkv_batch_{$batch_process_slug}_failed_status`
+    * PARAMETERS: 
+        * `string $string_text`: Default: 'failed'
+    * INFO:
+        * The key used to define the status of whether or not a result was able to be processed.
