@@ -5,7 +5,7 @@ Locomotive gives you access to a simple API you can use to define your data set 
 ### Getting Started
 The first thing you need to do is [download](https://github.com/reaktivstudios/locomotive/archive/master.zip) and install the plugin. Ensure that the plugin is activated.
 
-### Registered a Process
+### Registering a Process
 Locomotive works by defining individual processes. Each process defines exactly _what_ data to use and a _callback_ that can be used to perform an action on this data set, one at a time. `register_batch_process` is used to define the parameters for the data. This can be added to your theme's `functions.php` file using the `locomotive_init` action:
 
 ````php
