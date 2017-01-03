@@ -2,6 +2,8 @@ Locomotive is a batch processing library that can be used to write a single or s
 
 Locomotive gives you access to a simple API you can use to define your data set and easily create the action you want performed. Processes registered through Locomotive are accessible in a panel in the WordPress admin, and can be run at any time with the click of a button.
 
+To see specific examples for each post object type visit the [examples](https://github.com/reaktivstudios/locomotive/wiki/Examples] page
+
 ### Getting Started
 The first thing you need to do is [download](https://github.com/reaktivstudios/locomotive/archive/master.zip) and install the plugin. Ensure that the plugin is activated.
 
@@ -38,20 +40,30 @@ function my_callback_function( $result ) {
 
 `register_batch_process` takes a number of arguments:
 
-#### `name`
+#### `name` (_string_)
 The process name. This is what will be shown in the WordPress admin
 > `'name' => 'Batch Name',`
 
-#### `type`
-The type of data you wish to process. For instance: users or posts.
-> `'type' => 'posts',`
+#### `type` (_string_)
+The type of data you wish to process. Corresponds to query for post object
+Possible values:
+````
+| WordPress Class        Matching type         
+| --------------------- | --------------------- |
+| WP_Query              | post                  |
+| WP_User_Query         | user                  |
+| WP_Term_Query         | term                  |
+| WP_Comment_Query      | comment               |      
+| WP_Site_Query         | site (multisite req.) |
+````
+> `'type' => 'post',`
 
 #### `callback`
 The name of the callback function to pass data to. Data will be passed individually to the callback
 > `'callback' => 'my_callback_function_name',`
 
 #### `args`
-Args are where you can define your data set, and is dependent on the `type`. Any parameter that can be used in the main Query object can also be used here. For instance see [WP_Query](https://codex.wordpress.org/Class_Reference/WP_Query) for `post` or `page` types, and [WP_User_Query](https://codex.wordpress.org/Class_Reference/WP_User_Query) for type `user`.
+Args are where you can define your data set, and is dependent on the `type`. Any parameter that can be used in the main Query object can also be used here. For instance see [WP_Query](https://codex.wordpress.org/Class_Reference/WP_Query) for `post` or `page` types, and [WP_User_Query](https://codex.wordpress.org/Class_Reference/WP_User_Query) for type `user`. See chart above for full list.
 > ````
 'args' => array(
   'order'            => 'ASC',
