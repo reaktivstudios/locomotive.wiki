@@ -2,7 +2,7 @@ Locomotive is a batch processing library that can be used to write a single or s
 
 Locomotive gives you access to a simple API you can use to define your data set and easily create the action you want performed. Processes registered through Locomotive are accessible in a panel in the WordPress admin, and can be run at any time with the click of a button.
 
-To see specific examples for each post object type visit the [examples](https://github.com/reaktivstudios/locomotive/wiki/Examples] page
+To see specific examples for each post object type visit the [examples](https://github.com/reaktivstudios/locomotive/wiki/Examples) page
 
 ### Getting Started
 The first thing you need to do is [download](https://github.com/reaktivstudios/locomotive/archive/master.zip) and install the plugin. Ensure that the plugin is activated.
@@ -25,7 +25,7 @@ function my_batch_process() {
 add_action( 'locomotive_init', 'my_batch_process' );
 ````
 
-Next you need to define your callback function. Locomotive will take the data from your query, in this case the first 10 posts, and pass them to your callback function one by one. Your callback will have one parameter, the full object from the individual result.
+Next you need to define your callback function. Locomotive will take the data from your query, in this case the first 10 posts, and pass them to your callback function one by one. Your callback will have one parameter, the full object from the individual result. The callback is what you will use to do your actual processing. You will have full access to the query object here, so you can perform any actions you want. In this example, we will simply log the output.
 
 ````php
 /**
@@ -37,6 +37,8 @@ function my_callback_function( $result ) {
     error_log( print_r( $result->post_title, true ) );
 }
 ````
+
+### Arguments
 
 `register_batch_process` takes a number of arguments:
 
