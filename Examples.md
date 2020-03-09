@@ -1,6 +1,6 @@
 ## Post
 
-### Add Gallery category to every post with [gallery] shortcake
+### Add Gallery category to every post with [gallery] shortcode
 ````php
 function find_gallery_posts() {
 	register_batch_process( array(
